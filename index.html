@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f7f4"><meta name="description" content="A calm, colourful space for all your notes.">
+  <title>NoteNest — Your thoughts, in good company</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css"><script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/"><span class="brand-mark">✳</span><span>NoteNest</span></a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" id="allNotesBtn"><span>▦</span> All notes <span class="nav-count" id="noteCount">0</span></button>
+      <button class="nav-item" id="pinnedBtn"><span>⌑</span> Pinned</button>
+      <div class="side-label tags-label">YOUR TAGS</div>
+      <div id="tagList" class="tag-list"><span class="muted small">Tags appear here</span></div>
+      <div class="sidebar-bottom"><div class="sync-indicator"><span class="sync-dot"></span><span id="syncText">Connecting…</span></div><div class="side-foot">A little space for big ideas.</div></div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div class="mobile-brand"><span class="brand-mark">✳</span> NoteNest</div><div class="breadcrumbs">Workspace <span>/</span> <strong id="viewName">All notes</strong></div><div class="top-actions"><button class="icon-button" id="exportMdBtn" title="Download Markdown">↓</button><button class="icon-button" id="printBtn" title="Print / save as PDF">▤</button><button class="avatar" title="NoteNest workspace">N</button></div></header>
+      <section class="page-heading"><div><div class="eyebrow">YOUR PERSONAL SPACE</div><h1 id="pageTitle">Your thoughts,<br><em>in good company.</em></h1><p class="subtitle">A calm place to collect the little things that matter.</p></div><button class="primary-button" id="newNoteBtn"><span>＋</span> New note</button></section>
+      <section class="toolbar"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search your notes…" autocomplete="off"><kbd>⌘ K</kbd></label><div class="toolbar-right"><span class="results-label" id="resultsLabel">Your collection</span><select id="sortSelect" aria-label="Sort notes"><option value="updated">Recently updated</option><option value="created">Date created</option><option value="title">Title A–Z</option></select></div></section>
+      <section id="notesGrid" class="notes-grid" aria-live="polite"></section>
+      <section id="emptyState" class="empty-state hidden"><div class="empty-art">✳</div><h2 id="emptyTitle">A fresh page.</h2><p id="emptyMessage">Your next great idea can start here.</p><button class="primary-button" id="emptyCreateBtn">＋ Create your first note</button></section>
+      <footer class="page-footer"><span>Made for your thoughts <span class="heart">♥</span></span><span id="footerCount">0 notes</span></footer>
+    </main>
+  </div>
+  <div class="modal-backdrop hidden" id="noteModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><form class="note-modal" id="noteForm"><div class="modal-top"><div><div class="eyebrow">MAKE IT YOURS</div><h2 id="modalTitle">A new note</h2></div><button type="button" class="close-button" id="closeModal" aria-label="Close">×</button></div><label class="field-label" for="noteTitle">Title</label><input class="title-input" id="noteTitle" maxlength="100" placeholder="Give your note a name…" required><div class="editor-heading"><label class="field-label" for="noteContent">Your note</label><div class="mode-switch"><button type="button" class="mode active" id="editMode">Write</button><button type="button" class="mode" id="previewMode">Preview</button></div></div><textarea id="noteContent" placeholder="Start writing… Markdown is supported."></textarea><div id="markdownPreview" class="markdown-preview hidden"></div><div class="form-row"><div class="field-group"><label class="field-label" for="noteTags">Tags <span>(comma separated)</span></label><input id="noteTags" placeholder="work, ideas, personal"></div><div class="field-group"><label class="field-label" for="noteColour">Card colour</label><select id="noteColour"><option value="lavender">Lavender</option><option value="mint">Mint</option><option value="peach">Peach</option><option value="blue">Sky blue</option><option value="yellow">Butter yellow</option><option value="rose">Rose</option></select></div></div><label class="pin-check"><input type="checkbox" id="notePinned"><span>⌑</span> Keep this note pinned to the top</label><div class="modal-actions"><button type="button" class="text-button danger hidden" id="deleteNoteBtn">Delete note</button><div class="action-spacer"></div><button type="button" class="secondary-button" id="cancelBtn">Cancel</button><button type="submit" class="primary-button">Save note <span>→</span></button></div></form></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body></html>
