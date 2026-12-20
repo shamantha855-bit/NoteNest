@@ -18,7 +18,7 @@ let notes = [
 ];
 app.use(cors());
 app.use(express.json({ limit: '1mb' }));
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(__dirname));
 const validColours = ['lavender', 'mint', 'peach', 'blue', 'yellow', 'rose'];
 function broadcast() { io.emit('notes:changed', notes); }
 app.get('/api/health', (_req, res) => res.json({ ok: true, app: 'NoteNest', storage: 'in-memory' }));
@@ -44,5 +44,5 @@ app.delete('/api/notes/:id', (req, res) => {
   broadcast(); res.status(204).end();
 });
 io.on('connection', socket => { socket.emit('notes:changed', notes); });
-app.get('*', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
+app.get('*', (_req, res) => res.sendFile(path.join(__dirname,'index.html')));
 server.listen(PORT, () => console.log(`NoteNest running on port ${PORT}`));
